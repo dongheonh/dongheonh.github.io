@@ -125,11 +125,38 @@
       font-weight: 600;
       margin-bottom: 10px;
     }
-    .project + .project { margin-top: 14px; }
+    .project {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 16px;
+      border: 1px solid #e3e3e3;
+      border-radius: 8px;
+    }
+    .project + .project { margin-top: 16px; }
+    .project-divider {
+      border: 0;
+      border-top: 1px solid #ddd;
+      margin: 20px 0;
+    }
+    .project-img {
+      flex-shrink: 0;
+      display: block;
+      width: 260px;
+      height: 100px;
+      object-fit: contain;
+    }
+    .project-text { flex: 1; min-width: 0; }
     .project h3 {
       font-size: 1rem;
       font-weight: 600;
       margin-bottom: 2px;
+    }
+    .project h3 .current {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #888;
+      margin-left: 6px;
     }
     .project p {
       font-size: 0.95rem;
@@ -146,6 +173,8 @@
       .page { padding: 32px 16px 48px; }
       .top-section { flex-direction: column-reverse; gap: 20px; }
       .photo { width: 110px; height: 110px; }
+      .project { flex-direction: column; align-items: stretch; }
+      .project-img { width: 100%; height: auto; }
     }
   </style>
 </head>
@@ -156,7 +185,7 @@
     <div class="top-section">
       <div class="info">
         <h1>Dong Heon Han</h1>
-        <p class="title">PhD Candidate in Robotics | Large-Scale Robot Swarms</p>
+        <p class="title">PhD Candidate in Robotics | Programmable Matter, Swarm Robotics</p>
         <p class="institution">University of Michigan - Ann Arbor</p>
         <p class="email"><a href="mailto:dongheon@umich.edu">dongheon@umich.edu</a></p>
         <p class="address">Ford Motor Company Robotics Building, 2505 Hayward St, Ann Arbor, MI 48109</p>
@@ -176,10 +205,28 @@
     </p>
 
     <div class="section">
-      <h2>Research</h2>
+      <h2>Research Highlights</h2>
       <div class="project">
-        <h3>Microrobot-1024: Electromagnetic Swarm Platform</h3>
-        <p>Full-stack hardware design of a 1024-coil electromagnetic array for actuating and controlling swarms of untethered microrobots, including circuit design and firmware.</p>
+        <img class="project-img" src="images/reconfig.png" alt="A millirobot collective transforming into a hammer and then a wrench" />
+        <div class="project-text">
+          <h3>Reconfigurable Millirobot Collectives <span class="current">Current</span></h3>
+          <p>Reshaping a collective of millirobots so it can transform into different tools.</p>
+        </div>
+      </div>
+      <hr class="project-divider" />
+      <div class="project">
+        <img class="project-img" src="images/gripper.png" alt="A modular soft gripper reshaping its palm to grasp two objects" />
+        <div class="project-text">
+          <h3>Whole-Body Morphing Soft Gripper</h3>
+          <p>A modular soft gripper that reshapes its whole body to grasp objects of different sizes and shapes.</p>
+        </div>
+      </div>
+      <div class="project">
+        <img class="project-img" src="images/saddlesense.png" alt="Saddle-shaped sensing modules with bend sensors wrapped around a deformable body" />
+        <div class="project-text">
+          <h3>SaddleSense: 3D Shape Sensing</h3>
+          <p>Saddle-shaped modules that let simple off-the-shelf bend sensors measure the 3D shape of a soft robot body.</p>
+        </div>
       </div>
     </div>
 
